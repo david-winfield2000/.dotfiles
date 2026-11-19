@@ -120,12 +120,16 @@ export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || pr
 
 venv() {
     if [ ! -d ".venv" ]; then
-        python -m venv .venv
-        source .venv/bin/activate
-        [ -f "requirements.txt" ] && pip install -r requirements.txt
-    else
-        source .venv/bin/activate
+        if [ -f "pyproject.toml" ]; then
+            uv sync
+        else
+            python -m venv .venv
+            source .venv/bin/activate
+            [ -f "requirements.txt" ] && pip install -r requirements.txt
+            return 0
+        fi
     fi
+    source .venv/bin/activate
 }
 
 revenv() {

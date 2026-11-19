@@ -9,12 +9,16 @@ alias reload="source ~/.zshrc"
 
 venv() {
     if [ ! -d ".venv" ]; then
-        python -m venv .venv
-        source .venv/bin/activate
-        [ -f "requirements.txt" ] && pip install -r requirements.txt
-    else
-        source .venv/bin/activate
+        if [ -f "pyproject.toml" ]; then
+            uv sync
+        else
+            python -m venv .venv
+            source .venv/bin/activate
+            [ -f "requirements.txt" ] && pip install -r requirements.txt
+            return 0
+        fi
     fi
+    source .venv/bin/activate
 }
 
 revenv() {
@@ -41,7 +45,7 @@ export PATH=$PATH:$(go env GOPATH)/bin
 
 alias sr="spacedrep"
 
-. "$HOME/.local/bin/env"
+export PATH="$HOME/.local/bin:$PATH"
 
 # Remote Ollama server
 export OLLAMA_HOST=http://192.168.0.249:11434
