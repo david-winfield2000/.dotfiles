@@ -1,6 +1,5 @@
 [user]
     name = David Winfield
-    email = david.winfield2000@gmail.com
 
 [core]
     editor = nvim
@@ -14,3 +13,6 @@
     helper = store
 [url "git@github.com:"]
 	insteadOf = https://github.com/
+
+[include]
+    path = ~/.gitconfig.local

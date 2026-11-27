@@ -10,6 +10,15 @@ Now that problem is no more!
 
 Clone this repo, `cd` into it, and run `setup.sh`
 
+### Git email
+
+The git email is not in this repo. Create `~/.gitconfig.local` on each computer:
+
+```ini
+[user]
+    email = you@example.com
+```
+
 ## Teardown
 
 `cd` into this directory, and run `teardown.sh`
