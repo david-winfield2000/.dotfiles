@@ -10,9 +10,15 @@ Now that problem is no more!
 
 Clone this repo, `cd` into it, and run `setup.sh`
 
-### Git email
+### Git local config (required)
 
-The git email is not in this repo. Create `~/.gitconfig.local` on each computer:
+`.gitconfig` includes `~/.gitconfig.local`. The git email is not in this repo. Create this file on each computer:
+
+```sh
+git config --file ~/.gitconfig.local user.email "you@example.com"
+```
+
+Or create it by hand:
 
 ```ini
 [user]
