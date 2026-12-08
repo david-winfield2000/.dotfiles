@@ -47,5 +47,3 @@ alias sr="spacedrep"
 
 export PATH="$HOME/.local/bin:$PATH"
 
-# Remote Ollama server
-export OLLAMA_HOST=http://192.168.0.249:11434
