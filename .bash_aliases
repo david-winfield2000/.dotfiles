@@ -21,6 +21,10 @@ alias tk="tmux kill-session -t"
 # Claude
 alias cc="claude"
 
+# Docker compose
+alias dc="docker compose"
+
+
 tn() {
     tmux new -s "${1:-$(basename "$PWD")}"
 }
